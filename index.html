@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avalon 360 — The Complete Homebuilding Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#FF0048;--rdk:#ea1e4d;--rdkr:#590019;--rlt:#FFE6ED;
+  --coral:#fb7a3d;--teal:#3ec8b8;--tlt:#E6FAF8;
+  --pearl:#f5f3ef;--ocean:#0b1220;--o55:rgba(11,18,32,.55);--o75:rgba(11,18,32,.75);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--pearl);color:var(--ocean);overflow-x:hidden}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+.lbl{font-size:16px;font-weight:700;line-height:24px;color:var(--red);text-transform:uppercase;letter-spacing:.5px}
+.h2{font-family:'Inter',sans-serif;font-size:44px;font-weight:700;line-height:56px;color:var(--ocean)}
+.body-l{font-family:'Inter',sans-serif;font-size:20px;line-height:32px;color:var(--ocean)}
+.body-m{font-family:'Inter',sans-serif;font-size:18px;line-height:28px;color:var(--o55)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;padding:13px 29px;border-radius:24px;cursor:pointer;text-decoration:none;border:1px solid transparent;transition:opacity .2s,background .2s;white-space:nowrap}
+.bpr{background:var(--red);border-color:var(--red);color:#f5f3ef}.bpr:hover{opacity:.88}
+.bsc{background:transparent;border-color:var(--ocean);color:var(--ocean)}.bsc:hover{background:rgba(11,18,32,.06)}
+.bsw{background:transparent;border-color:rgba(231,231,233,.8);color:rgba(231,231,233,.9)}.bsw:hover{background:rgba(255,255,255,.1)}
+.bwh{display:inline-flex;align-items:center;background:white;border:1px solid white;color:var(--ocean);font-size:16px;font-weight:500;padding:13px 25px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.grp{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.arrw{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--ocean);text-decoration:none;cursor:pointer}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:72px;display:flex;align-items:center;justify-content:center;transition:background .3s}
+nav.sc{background:rgba(11,18,32,.92);backdrop-filter:blur(10px)}
+.nvi{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1280px;padding:0 80px}
+.nvl{display:flex;gap:32px}
+.nvl a{font-size:16px;color:rgba(255,255,255,.8);text-decoration:none;transition:color .2s}.nvl a:hover{color:white}
+.nvlo img{height:38px;width:auto;display:block}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--ocean);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:120px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(11,18,32,.88) 0%,rgba(11,18,32,.4) 55%,rgba(11,18,32,.15) 100%);z-index:1;pointer-events:none}
+.hero-i{position:relative;z-index:2;max-width:1280px;width:100%;padding:0 80px;display:flex;flex-direction:column;gap:32px}
+.hero-r1{display:flex;align-items:flex-end;width:100%}
+.hero-r2{display:flex;align-items:flex-end;justify-content:flex-end;width:100%}
+.hero-l{display:flex;flex-direction:column;gap:32px;max-width:584px}
+.hero-ey{font-size:16px;font-weight:700;color:var(--tlt);text-transform:uppercase;letter-spacing:.5px}
+.h1{font-size:56px;font-weight:700;line-height:68px;color:white;font-family:'Inter',sans-serif}
+.hero-d{font-family:'Inter',sans-serif;font-size:16px;line-height:24px;color:rgba(255,255,255,.82);max-width:500px;text-align:right}
+
+/* BUILT */
+.s-built{background:var(--pearl);padding:80px}
+.built-g{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;padding:32px 36px}
+
+/* CAPS */
+.s-cap{background:var(--pearl);padding:80px}
+.cap-i{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:80px;align-items:center}
+.cap-hb{text-align:center;max-width:720px}
+.cap-hb .h2{margin:10px 0 6px}
+.cap-sb{font-family:'Inter',sans-serif;font-size:18px;line-height:28px;color:var(--o55)}
+.cap-g{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;width:100%}
+.cap-c{background:white;border-top:2px solid var(--red);padding:34px 32px 32px;display:flex;flex-direction:column;gap:19px;transition:box-shadow .2s,opacity .65s ease,transform .65s cubic-bezier(.16,1,.3,1)}.cap-c:hover{box-shadow:0 4px 24px rgba(11,18,32,.08)}
+.cap-c.reveal{opacity:0;transform:translateY(64px) scale(0.97)}
+.cap-c.reveal.in{opacity:1;transform:none}
+.cap-io{width:52px;height:52px;background:var(--pearl);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.cap-io svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cap-t{font-family:'Plus Jakarta Sans',sans-serif;font-size:24px;font-weight:800;line-height:31.2px;letter-spacing:-.48px;color:var(--ocean)}
+.cap-d{font-size:16px;line-height:25.6px;color:var(--o55);flex:1}
+.cap-lk{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:var(--ocean);text-transform:uppercase;text-decoration:none;letter-spacing:.3px}
+.cap-lk svg{width:16px;height:16px;stroke:var(--ocean);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* BENEFITS */
+.s-ben{background:var(--pearl);padding:80px}
+.ben-i{max-width:1280px;margin:0 auto}
+.ben-hd{padding:0 36px 40px;display:flex;flex-direction:column;gap:32px}
+.ben-rd{background:#FF0048;border-radius:80px;padding:80px 52px}
+.ben-bd{display:flex;gap:50px;align-items:flex-start}
+.acc{width:575px;flex-shrink:0;display:flex;flex-direction:column}
+.ai{border-left:2px solid rgba(254,254,253,.35);padding:8px 0 32px 34px;display:flex;flex-direction:column;gap:8.5px;cursor:pointer;transition:border-color .3s}
+.ai.op{border-left-color:var(--rdkr)}
+.an{font-size:24px;font-weight:600;line-height:32px;color:#fefefd}
+.atr{display:flex;align-items:center;justify-content:space-between}
+.at{font-size:22px;font-weight:700;line-height:28px;letter-spacing:-.44px;color:white;flex:1;min-width:0}
+.ach{width:24px;height:24px;flex-shrink:0;stroke:white;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
+.ai.op .ach{transform:rotate(180deg)}
+.ab{overflow:hidden;max-height:0;transition:max-height .45s ease}
+.ai.op .ab{max-height:300px}
+.ab p{font-family:'Inter',sans-serif;font-size:20px;line-height:32px;color:#fefefd;padding-top:7.5px}
+.msd{flex:1;display:flex;align-items:flex-start;justify-content:flex-end}
+.mst{position:sticky;top:100px;width:100%;overflow:hidden;border-radius:12px;background:#FF0048}
+#mv{width:100%;height:auto;display:block}
+#mv::-webkit-media-controls{display:none!important}
+
+/* PROCESS */
+.s-proc{background:white;padding:80px}
+.proc-i{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:80px;align-items:center}
+.pw{width:100%;border:1px solid rgba(11,18,32,.12);background:white;display:flex;min-height:460px}
+.pc{flex:3;padding:100px 64px;display:flex;flex-direction:column;gap:32px;transition:opacity .3s,transform .3s}
+.pio{width:56px;height:56px;background:var(--pearl);border-radius:4px;display:flex;align-items:center;justify-content:center}
+.pio svg{width:24px;height:24px;stroke:var(--red);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pst{font-family:'Plus Jakarta Sans',sans-serif;font-size:40px;font-weight:800;line-height:46px;letter-spacing:-.8px;color:var(--ocean)}
+.psd{font-size:16px;line-height:26.4px;color:var(--o55)}
+.ptbs{flex:1;border-left:1px solid rgba(11,18,32,.12);display:flex;flex-direction:column}
+.ptb{display:flex;align-items:center;gap:14px;padding:23px 28px;border-bottom:1px solid rgba(11,18,32,.12);cursor:pointer;position:relative;transition:background .2s}
+.ptb:last-child{border-bottom:none}
+.ptb::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s}
+.ptb.act{background:var(--rlt)}.ptb.act::before{background:var(--red)}
+.tn{font-size:14px;font-weight:700;color:var(--red);width:24px;text-align:center}
+.tl{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;color:var(--ocean)}
+.ptb.act .tl{color:var(--red)}
+
+/* EXPERIENCE */
+.s-exp{background:white;padding:80px}
+.exp-i{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:80px;align-items:center}
+.exp-h{max-width:720px;text-align:center;display:flex;flex-direction:column;gap:16px}
+.exp-box{width:100%;border:1px solid rgba(11,18,32,.12);background:white}
+.etabs{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid rgba(11,18,32,.12)}
+.etab{padding:22px 20px;text-align:center;font-family:'Inter',sans-serif;font-size:20px;font-weight:700;color:rgba(11,18,32,.4);cursor:pointer;position:relative;border-right:1px solid rgba(11,18,32,.12);transition:color .2s;background:none;border-top:none;border-left:none;border-bottom:none;width:100%}
+.etab:last-child{border-right:none}
+.etab.eact{color:var(--ocean)}
+.etab.eact::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--red)}
+.epanel{padding:10px}
+.ep-inner{display:flex;gap:80px;align-items:center;padding:56px}
+.ep-left{flex:0 0 543px;display:flex;flex-direction:column;gap:27px}
+.ep-jl{font-size:16px;font-weight:700;color:var(--red);text-transform:uppercase;letter-spacing:.5px}
+.ep-h3{font-family:'Inter',sans-serif;font-size:36px;font-weight:700;line-height:44px;color:var(--ocean)}
+.ep-bd{font-family:'Inter',sans-serif;font-size:20px;line-height:32px;color:var(--o55)}
+.ep-acts{display:flex;gap:20px;align-items:center}
+.ep-lk{display:inline-flex;align-items:center;gap:8px;font-size:16px;font-weight:500;color:var(--ocean);text-decoration:none;padding:13px 1px}
+.ep-lk svg{width:16px;height:16px;stroke:var(--ocean);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ep-right{flex:0 0 543px;border:1px solid rgba(11,18,32,.12);overflow:hidden;height:543px}
+.ep-right img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .4s}
+
+/* DEMO */
+.s-demo{background:var(--pearl);padding:80px;border-top:1px solid rgba(11,18,32,.07)}
+.demo-g{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.demo-h{font-family:'Inter',sans-serif;font-size:56px;font-weight:700;line-height:68px;color:var(--ocean);margin-top:12px}
+
+/* STATS */
+.s-stat{background:white;padding:80px}
+.stat-i{max-width:1280px;margin:0 auto;display:flex;flex-direction:column;gap:80px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sc2{border:1px solid rgba(11,18,32,.12);padding:33px;display:flex;flex-direction:column;gap:40px}
+.sn{font-family:'Plus Jakarta Sans',sans-serif;font-size:80px;font-weight:800;line-height:80px;letter-spacing:-3.2px}
+.sn.co{color:var(--coral)}.sn.hi{color:var(--rdk)}
+.stit{font-size:22px;font-weight:700;line-height:28px;letter-spacing:-.44px;color:var(--ocean)}
+.sdsc{font-family:'Inter',sans-serif;font-size:20px;line-height:32px;color:var(--o55);margin-top:8px}
+
+/* NEWSLETTER */
+.s-news{position:relative;padding:112px 80px;overflow:hidden}
+.nbg{position:absolute;inset:0;z-index:0}
+.nbg img{width:100%;height:100%;object-fit:cover}
+.nbg::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,.73)}
+.ni2{position:relative;z-index:1;max-width:1280px;margin:0 auto;display:flex;align-items:flex-start;gap:80px}
+.nh{font-family:'Inter',sans-serif;font-size:44px;font-weight:700;line-height:56px;color:white;flex:0 0 600px}
+.nr{flex:1;display:flex;flex-direction:column;gap:28px}
+.ns{font-family:'Inter',sans-serif;font-size:18px;line-height:28px;color:rgba(255,255,255,.82)}
+.nf{display:flex;flex-direction:column;gap:6px}
+.nfr{display:flex;gap:16px}
+.nin{flex:1;border:1px solid rgba(255,255,255,.4);background:transparent;padding:15px 17px;font-family:'Inter',sans-serif;font-size:16px;color:white;outline:none}
+.nin::placeholder{color:rgba(255,255,255,.38)}
+.nn{font-size:12px;line-height:18px;color:rgba(255,255,255,.42)}
+
+/* FOOTER */
+footer{background:var(--pearl);padding:80px}
+.fi{max-width:1280px;margin:0 auto}
+.ft{display:grid;grid-template-columns:1fr 1fr;border:1px solid rgba(11,18,32,.12)}
+.fc{padding:49px}.fc+.fc{border-left:1px solid rgba(11,18,32,.12)}
+.flo img{height:38px;width:auto;display:block}
+.finf{margin-top:24px;display:flex;flex-direction:column;gap:2px}
+.fil{font-size:14px;font-weight:600;color:var(--o55);margin-top:14px}
+.fiv{font-size:16px;color:var(--ocean)}
+.sr{display:flex;gap:10px;margin-top:18px}
+.sb{width:36px;height:36px;border:1px solid rgba(11,18,32,.15);border-radius:4px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .2s;text-decoration:none}.sb:hover{background:rgba(11,18,32,.05)}
+.sb svg{width:16px;height:16px;fill:var(--ocean)}
+.fng{display:grid;grid-template-columns:1fr 1fr}
+.fnc{display:flex;flex-direction:column}
+.fnl{font-size:16px;color:var(--ocean);text-decoration:none;padding:8px 0;transition:color .2s}.fnl:hover{color:var(--red)}
+.fb{display:flex;align-items:center;justify-content:space-between;padding-top:20px;margin-top:4px}
+.fcp{font-size:14px;color:var(--o55)}
+.fleg{display:flex;gap:24px}
+.fleg a{font-size:14px;color:var(--o55);text-decoration:none}.fleg a:hover{color:var(--ocean)}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="nv">
+  <div class="nvi">
+    <div class="nvl"><a href="#">Log In</a><a href="#">Contact Us</a><a href="#">More</a></div>
+    <div class="nvlo"><a href="#"><img src="Assets/Logos/Logo-coral-white.svg" alt="Avalon 360"></a></div>
+    <a href="#" class="btn bpr">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline poster="Assets/hero section image.jpg">
+    <source src="Assets/4922456_Shingles_Construction_Site_1920x1080.mp4" type="video/mp4">
+  </video>
+  <div class="hero-i">
+    <div class="hero-r1">
+      <div class="hero-l reveal">
+        <div>
+          <p class="hero-ey">Avalon360 &mdash; Powered by Aterra Designs</p>
+          <h1 class="h1">The complete<br>homebuilding<br>platform</h1>
+        </div>
+        <div class="grp">
+          <a href="#" class="btn bpr">Get Started</a>
+          <a href="#" class="btn bsw">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero-r2">
+      <p class="hero-d reveal d2">Avalon 360 gives builders and their buyers a fully connected experience from lot selection and design to pricing, documentation, and construction. Every decision flows through one system. Every choice updates in real time. Every selection becomes accurate field documentation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUILT FOR BUILDERS -->
+<section class="s-built">
+  <div class="built-g">
+    <div class="reveal"><h2 class="h2">Built for builders</h2></div>
+    <div class="reveal d2"><p class="body-l">Avalon 360, an Aterra Designs platform, was built to give production home builders the kind of seamless, end-to-end buyer experience once reserved for luxury custom builds. Tired of fragmented tools, manual documentation, and costly field mistakes? You&rsquo;ve found the solution with Avalon 360.</p></div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="s-cap">
+  <div class="cap-i">
+    <div class="cap-hb reveal">
+      <p class="lbl">CAPABILITIES</p>
+      <h2 class="h2">What makes it work</h2>
+      <p class="cap-sb">Four core strengths drive everything</p>
+    </div>
+    <div class="cap-g">
+      <div class="cap-c reveal d1">
+        <div class="cap-io">
+          <svg viewBox="0 0 24 24">
+            <rect x="16" y="16" width="6" height="6" rx="1"/>
+            <rect x="2" y="16" width="6" height="6" rx="1"/>
+            <rect x="9" y="2" width="6" height="6" rx="1"/>
+            <path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/>
+            <path d="M12 12V8"/>
+          </svg>
+        </div>
+        <h3 class="cap-t">Connected<br>platform</h3>
+        <p class="cap-d">Every decision flows through one unified system</p>
+        <a href="#" class="cap-lk">Learn MORE <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+      </div>
+      <div class="cap-c reveal d2">
+        <div class="cap-io">
+          <svg viewBox="0 0 24 24">
+            <line x1="10" x2="14" y1="2" y2="2"/>
+            <line x1="12" x2="15" y1="14" y2="11"/>
+            <circle cx="12" cy="14" r="8"/>
+          </svg>
+        </div>
+        <h3 class="cap-t">Real-time<br>visualization</h3>
+        <p class="cap-d">Buyers see their home come to life instantly</p>
+        <a href="#" class="cap-lk">Learn MORE <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+      </div>
+      <div class="cap-c reveal d3">
+        <div class="cap-io">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 3h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+            <path d="M16 3v4H8V3"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="16" y2="17"/>
+            <line x1="10" y1="9" x2="16" y2="9"/>
+          </svg>
+        </div>
+        <h3 class="cap-t">Automated<br>documentation</h3>
+        <p class="cap-d">Every selection generates accurate field-ready plans</p>
+        <a href="#" class="cap-lk">Learn MORE <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+      </div>
+      <div class="cap-c reveal d4">
+        <div class="cap-io">
+          <svg viewBox="0 0 24 24">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <h3 class="cap-t">Seamless team<br>alignment</h3>
+        <p class="cap-d">Design, purchasing, and construction stay in sync</p>
+        <a href="#" class="cap-lk">Learn MORE <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="s-ben">
+  <div class="ben-i">
+    <div class="ben-hd reveal">
+      <div><p class="lbl">BENEFITS</p><h2 class="h2">What we provide</h2></div>
+      <p class="body-l">Avalon 360 brings together the entire homebuilding process in one place, giving buyers a clear, visual, and guided experience while keeping builder operations efficient and scalable. No more scattered binders or unclear pricing. Buyers see exactly what their home will look like and what it will cost before anything goes to the field.</p>
+      <div class="grp">
+        <a href="#" class="btn bsc">Contact Us</a>
+        <a href="#" class="arrw">Discover <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+      </div>
+    </div>
+    <div class="ben-rd reveal">
+      <div class="ben-bd">
+        <div class="acc">
+          <div class="ai op">
+            <span class="an">01</span>
+            <div class="atr"><span class="at">One experience</span><svg class="ach" viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg></div>
+            <div class="ab"><p>Avalon 360 is fully integrated across teams. Once selections are finalized, accurate documentation flows directly to purchasing and construction, reducing cycle times and eliminating rework.</p></div>
+          </div>
+          <div class="ai">
+            <span class="an">02</span>
+            <div class="atr"><span class="at">Selections that stick</span><svg class="ach" viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg></div>
+            <div class="ab"><p>Every buyer selection is captured with precision and locked to the lot. No duplicate entries, no miscommunication. The record of truth stays clean from design to field.</p></div>
+          </div>
+          <div class="ai">
+            <span class="an">03</span>
+            <div class="atr"><span class="at">Your brand. Your platform.</span><svg class="ach" viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg></div>
+            <div class="ab"><p>Avalon 360 is fully white-labeled for your business. Your logo, your colors, your buyer experience &mdash; powered by technology your team will actually use.</p></div>
+          </div>
+          <div class="ai">
+            <span class="an">04</span>
+            <div class="atr"><span class="at">Field ready</span><svg class="ach" viewBox="0 0 24 24"><polyline points="6,9 12,15 18,9"/></svg></div>
+            <div class="ab"><p>Every finalized selection automatically generates lot-specific, construction-ready documentation. Your team hits the field with complete, accurate scopes &mdash; every time.</p></div>
+          </div>
+        </div>
+        <div class="msd"><div class="mst"><video id="mv" src="Assets/Mascot-web.mp4" loop muted playsinline></video></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="s-proc">
+  <div class="proc-i">
+    <div class="cap-hb reveal">
+      <p class="lbl">PROCESS</p>
+      <h2 class="h2">How it works</h2>
+      <p class="cap-sb">Six steps from lot to construction</p>
+    </div>
+    <div class="pw reveal">
+      <div class="pc" id="pc">
+        <div class="pio">
+          <svg viewBox="0 0 24 24"><polygon points="3,11 12,2 21,11 21,20 3,20"/><polyline points="9,20 9,14 15,14 15,20"/></svg>
+        </div>
+        <div>
+          <h3 class="pst" id="pt">Select your lot</h3>
+          <p class="psd" id="pd">Buyers choose their lot and see what is possible before a single decision is made.</p>
+        </div>
+        <div class="grp">
+          <a href="#" class="btn bsc">Next</a>
+          <a href="#" class="arrw">Explore <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+        </div>
+      </div>
+      <div class="ptbs">
+        <div class="ptb act" onclick="setStep(0,this)"><span class="tn">01</span><span class="tl">Select your lot</span></div>
+        <div class="ptb" onclick="setStep(1,this)"><span class="tn">02</span><span class="tl">Choose your floor plan</span></div>
+        <div class="ptb" onclick="setStep(2,this)"><span class="tn">03</span><span class="tl">Design exterior</span></div>
+        <div class="ptb" onclick="setStep(3,this)"><span class="tn">04</span><span class="tl">Select interiors</span></div>
+        <div class="ptb" onclick="setStep(4,this)"><span class="tn">05</span><span class="tl">Review and confirm</span></div>
+        <div class="ptb" onclick="setStep(5,this)"><span class="tn">06</span><span class="tl">Build with confidence</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="s-exp">
+  <div class="exp-i">
+    <div class="exp-h reveal">
+      <p class="lbl">EXPERIENCE</p>
+      <h2 class="h2">See it through their eyes</h2>
+      <p class="body-m">Walk through the buyer journey as it unfolds. From the moment they select their lot to the final selection that locks in their home, Avalon 360 keeps everything visible and in control.</p>
+    </div>
+    <div class="exp-box reveal">
+      <div class="etabs">
+        <button class="etab eact" onclick="setTab(0,this)">Overview</button>
+        <button class="etab" onclick="setTab(1,this)">Floor plan</button>
+        <button class="etab" onclick="setTab(2,this)">Exterior</button>
+        <button class="etab" onclick="setTab(3,this)">Interior</button>
+        <button class="etab" onclick="setTab(4,this)">Summary</button>
+      </div>
+      <div class="epanel">
+        <div class="ep-inner">
+          <div class="ep-left">
+            <p class="ep-jl" id="ep-jl">JOURNEY</p>
+            <h3 class="ep-h3" id="ep-h3">Full walkthrough of the buyer journey</h3>
+            <p class="ep-bd" id="ep-bd">From lot to final selections &mdash; the complete buyer experience in one connected flow.</p>
+            <div class="ep-acts">
+              <a href="#" class="btn bsc">View</a>
+              <a href="#" class="ep-lk">View full demo <svg viewBox="0 0 16 16"><line x1="3" y1="8" x2="13" y2="8"/><polyline points="9,4 13,8 9,12"/></svg></a>
+            </div>
+          </div>
+          <div class="ep-right">
+            <img id="ep-img" src="Assets/full-shot-roofers-working-together-with-helmets.jpg" alt="Buyer journey overview">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section class="s-demo">
+  <div class="demo-g">
+    <div class="reveal">
+      <p class="lbl">DEMO</p>
+      <h2 class="demo-h">Builder experience<br>demo</h2>
+    </div>
+    <div class="reveal d2" style="display:flex;flex-direction:column;gap:32px;padding-top:2px">
+      <p class="body-m">We build fully connected, lot-specific selection environments for your chosen communities. Avalon 360 is branded for you and generates complete documentation automatically once selections are saved.</p>
+      <div class="grp"><a href="#" class="btn bpr">Schedule</a><a href="#" class="btn bsc">Contact</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="s-stat">
+  <div class="stat-i">
+    <h2 class="h2 reveal" style="max-width:600px">What builders see in the field</h2>
+    <div class="sg">
+      <div class="sc2 reveal d1"><div class="sn co" data-target="60" data-suffix="%">0%</div><div><p class="stit">Cycle time reduction</p><p class="sdsc">Faster from lot selection to construction start</p></div></div>
+      <div class="sc2 reveal d2"><div class="sn hi" data-target="3" data-suffix="x">0x</div><div><p class="stit">Option sales growth</p><p class="sdsc">Higher engagement drives stronger upgrade revenue</p></div></div>
+      <div class="sc2 reveal d3"><div class="sn co" data-target="5" data-suffix="%">0%</div><div><p class="stit">Electrical upgrade value</p><p class="sdsc">Of base home price in additional revenue</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="s-news">
+  <div class="nbg"><img src="Assets/carpenter-man-working-wood.jpg" alt=""></div>
+  <div class="ni2">
+    <h2 class="nh reveal">Crafting your vision</h2>
+    <div class="nr reveal d2">
+      <p class="ns">Get updates from Aterra Designs</p>
+      <div class="nf">
+        <div class="nfr"><input type="email" class="nin" placeholder="Enter your email"><button class="bwh">Subscribe</button></div>
+        <p class="nn">We respect your inbox. Unsubscribe anytime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="ft">
+      <div class="fc">
+        <div class="flo"><a href="#"><img src="Assets/Logos/Logo.svg" alt="Avalon 360"></a></div>
+        <div class="finf">
+          <p class="fil">Address</p><p class="fiv">San Francisco, California 94105</p>
+          <p class="fil">Contact</p><p class="fiv">1-800-AVALON-1</p><p class="fiv">hello@avalon360.com</p>
+        </div>
+        <div class="sr">
+          <a href="#" class="sb"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="#" class="sb"><svg viewBox="0 0 24 24" style="fill:none;stroke:var(--ocean);stroke-width:2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+          <a href="#" class="sb"><svg viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg></a>
+          <a href="#" class="sb"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="sb"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"/></svg></a>
+        </div>
+      </div>
+      <div class="fc">
+        <div class="fng">
+          <div class="fnc"><a href="#" class="fnl">Platform</a><a href="#" class="fnl">Capabilities</a><a href="#" class="fnl">Benefits</a><a href="#" class="fnl">Process</a><a href="#" class="fnl">Pricing</a></div>
+          <div class="fnc"><a href="#" class="fnl">Blog</a><a href="#" class="fnl">Resources</a><a href="#" class="fnl">Support</a><a href="#" class="fnl">Careers</a><a href="#" class="fnl">About</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="fb">
+      <p class="fcp">&copy; 2025 Aterra Designs. All rights reserved.</p>
+      <div class="fleg"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Cookie Settings</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// NAVBAR
+const nv=document.getElementById('nv');
+window.addEventListener('scroll',()=>nv.classList.toggle('sc',scrollY>50),{passive:true});
+
+// SCROLL REVEAL
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ACCORDION
+document.querySelectorAll('.ai').forEach(item=>{
+  item.addEventListener('click',()=>{
+    const was=item.classList.contains('op');
+    document.querySelectorAll('.ai').forEach(i=>i.classList.remove('op'));
+    if(!was)item.classList.add('op');
+  });
+});
+
+// MASCOT VIDEO — plays when section enters viewport, loops until it leaves
+const mv=document.getElementById('mv');
+if(mv){
+  new IntersectionObserver(es=>{
+    if(es[0].isIntersecting){mv.play();}
+    else{mv.pause();}
+  },{threshold:0.15}).observe(document.querySelector('.s-ben'));
+}
+
+// PROCESS STEPS
+const steps=[
+  {t:'Select your lot',d:'Buyers choose their lot and see what is possible before a single decision is made.',icon:'<polygon points="3,11 12,2 21,11 21,20 3,20"/><polyline points="9,20 9,14 15,14 15,20"/>'},
+  {t:'Choose your floor plan',d:'Browse and configure the floor plan that matches their lifestyle and budget, with live pricing updates.',icon:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>'},
+  {t:'Design exterior',d:'Configure elevation, siding, roofing and trim options with real-time visual rendering.',icon:'<path d="M2 20h20"/><path d="M6 20V10l6-6 6 6v10"/><path d="M10 20v-5h4v5"/>'},
+  {t:'Select interiors',d:'Choose flooring, cabinetry, countertops, fixtures and finishes, all visualized in context.',icon:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M4.22 4.22l2.12 2.12m11.32 11.32 2.12 2.12M2 12h3m14 0h3M4.22 19.78l2.12-2.12M18.66 5.34l2.12-2.12"/>'},
+  {t:'Review and confirm',d:'Full pricing summary, selection review and digital sign-off before anything goes to the field.',icon:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'},
+  {t:'Build with confidence',d:'Lot-specific construction documents are automatically generated and delivered to your team.',icon:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'}
+];
+function setStep(i,tab){
+  document.querySelectorAll('.ptb').forEach(t=>t.classList.remove('act'));
+  tab.classList.add('act');
+  const c=document.getElementById('pc');
+  c.style.opacity='0';c.style.transform='translateY(8px)';
+  setTimeout(()=>{
+    document.getElementById('pt').textContent=steps[i].t;
+    document.getElementById('pd').textContent=steps[i].d;
+    document.querySelector('.pio svg').innerHTML=steps[i].icon;
+    c.style.opacity='1';c.style.transform='none';
+  },200);
+}
+
+// EXPERIENCE TABS
+const tabData=[
+  {label:'JOURNEY',title:'Full walkthrough of the buyer journey',body:'From lot to final selections \u2014 the complete buyer experience in one connected flow.',img:'Assets/full-shot-roofers-working-together-with-helmets.jpg'},
+  {label:'FLOOR PLAN',title:'Design your perfect floor plan',body:'Configure layouts, dimensions, and room selections with live pricing updates for every change.',img:'Assets/long-shot-men-working-roof-together.jpg'},
+  {label:'EXTERIOR',title:'Choose your home exterior',body:'Visual configurator for elevation, siding, roofing, and trim with instant real-time rendering.',img:'Assets/man-working-roof-front-view.jpg'},
+  {label:'INTERIOR',title:'Select your interior finishes',body:'Choose flooring, cabinetry, countertops, fixtures, and finishes all visualized in context.',img:'Assets/male-electrician-works-switchboard-with-electrical-connecting-cable.jpg'},
+  {label:'SUMMARY',title:'Review and confirm everything',body:'Full selection summary with pricing breakdown and documentation preview before construction.',img:'Assets/worker-with-hard-hat-level-checking-roof-timber-house.jpg'}
+];
+function setTab(i,btn){
+  document.querySelectorAll('.etab').forEach(t=>t.classList.remove('eact'));
+  btn.classList.add('eact');
+  const d=tabData[i];
+  document.getElementById('ep-jl').textContent=d.label;
+  document.getElementById('ep-h3').textContent=d.title;
+  document.getElementById('ep-bd').textContent=d.body;
+  const img=document.getElementById('ep-img');
+  img.style.opacity='0';
+  setTimeout(()=>{img.src=d.img;img.style.opacity='1';},300);
+}
+
+// COUNT-UP
+let counted=false;
+new IntersectionObserver(es=>{
+  if(es[0].isIntersecting&&!counted){
+    counted=true;
+    document.querySelectorAll('.sn[data-target]').forEach(el=>{
+      const tgt=+el.dataset.target,sfx=el.dataset.suffix,t0=performance.now();
+      (function tick(now){
+        const p=Math.min((now-t0)/1800,1),ease=1-Math.pow(1-p,4);
+        el.textContent=Math.round(ease*tgt)+sfx;
+        if(p<1)requestAnimationFrame(tick);
+      })(t0);
+    });
+  }
+},{threshold:0.3}).observe(document.querySelector('.s-stat'));
+
+</script>
+</body>
+</html>

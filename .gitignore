@@ -1,0 +1,19 @@
+# Folders not needed for the live site
+Assets/icons/
+References/
+
+# Unused assets — not referenced in index.html
+Assets/Hero section video.mov
+Assets/Mascot.mp4
+Assets/mascot-frames/
+Assets/Macot.png
+Assets/Logo vector - Avalon 360.ai
+Assets/Logo-coral.svg
+Assets/process-construction-new-modern-modular-house-worker-man-special-protective-uniform-wear-working-building-development-industry-energy-efficient-property.jpg
+Assets/long-shot-men-working-together-roof.jpg
+Assets/long-shot-men-working-roof.jpg
+Assets/high-angle-beautiful-wooden-house-with-new-roof.jpg
+Assets/man-with-helmet-sitting-roof-full-shot.jpg
+Assets/repair-wooden-roof-after-disaster-against-background-blue-sky-employee-with-chainsaw-his-hand-special-clothes-is-working-roof-violation-working-conditions.jpg
+Assets/construction-worker-with-hammer-hard-hat-building-roof-house.jpg
+Assets/construction-worker-building-roof-house.jpg
